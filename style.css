@@ -18,11 +18,11 @@ main a { color: var(--navy); }
 .small { font-size: .85rem; }
 
 /* 2. HEADER, NAVIGATION & ACCESSIBILITY */
-header { position: relative; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
+header { position: relative; z-index: 9999 !important; background: #fff; border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; justify-content: space-between; align-items: center; padding-top: .8rem; padding-bottom: .8rem; }
 .logo { display: block; width: 56px; height: auto; }
-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-nav a { color: #1F2937; text-decoration: none; padding: .55rem .65rem; border-radius: 7px; transition: color .2s ease, background .2s ease; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; position: relative; z-index: 9999 !important; }
+nav a { color: #1F2937; text-decoration: none; padding: .55rem .65rem; border-radius: 7px; transition: color .2s ease, background .2s ease; pointer-events: auto !important; cursor: pointer; }
 nav a:hover { color: #A85600; text-decoration: underline; background: var(--paper); }
 nav a[aria-current="page"] { color: var(--navy); font-weight: bold; background: var(--paper); border-bottom: 3px solid var(--orange); }
 a:focus-visible, summary:focus-visible, input:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
@@ -129,8 +129,8 @@ footer p { margin: .2rem 0; }
 .ask-btn { background: var(--orange); color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.3rem; font-size: 0.95rem; font-weight: bold; cursor: pointer; margin: 0.3rem 0 0.5rem; transition: background 0.2s ease, transform 0.15s ease; }
 .ask-btn:hover { background: #c96f08; transform: translateY(-1px); }
 
-.modal-backdrop { position: fixed; inset: 0; background: rgba(0, 22, 93, 0.6); display: grid; place-items: center; padding: 1rem; z-index: 100; }
-.modal-backdrop[hidden] { display: none; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0, 22, 93, 0.6); display: grid; place-items: center; padding: 1rem; z-index: 10000; }
+.modal-backdrop[hidden] { display: none !important; pointer-events: none !important; }
 .modal-card { background: #fffdfa; color: var(--ink); width: 100%; max-width: 460px; border-radius: 16px; border-top: 6px solid var(--orange); padding: 1.8rem; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); }
 .modal-header { display: flex; justify-content: space-between; align-items: center; }
 .modal-header h2 { margin: 0; font-size: 1.5rem; }
@@ -168,12 +168,10 @@ footer p { margin: .2rem 0; }
   html { scroll-behavior: auto; }
   .card, .button, nav a, .ask-btn { transition: none; }
 }
-/* =========================================
-   DESIGN UPGRADE PACK (5-in-1)
-   ========================================= */
+
+/* DESIGN UPGRADE PACK */
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap');
 
-/* 1. 상단 읽기 진행 바 (Progress Bar) */
 #scrollProgress {
   position: fixed;
   top: 0;
@@ -185,7 +183,6 @@ footer p { margin: .2rem 0; }
   transition: width 0.1s ease-out;
 }
 
-/* 2. 상단 배너(.band-paper) 하단 파도(Wave) 구분선 */
 .band-paper {
   position: relative;
   padding-bottom: 3.5rem !important;
@@ -201,9 +198,9 @@ footer p { margin: .2rem 0; }
   background-repeat: repeat-x;
   background-size: 60px 22px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 22'%3E%3Cpath d='M0 11 Q 15 0, 30 11 T 60 11 L 60 22 L 0 22 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
 
-/* 3. 카드 & 버튼 부드러운 호버(Hover) 인터랙션 */
 .card, .info-card, .featured img.photo {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -212,7 +209,6 @@ footer p { margin: .2rem 0; }
   box-shadow: 0 12px 24px rgba(27, 42, 74, 0.08);
 }
 
-/* 4. 손글씨 포인트 폰트 & 파스텔 형광펜 밑줄 */
 .label {
   font-family: 'Caveat', cursive;
   font-size: 1.15rem;
@@ -229,7 +225,6 @@ footer p { margin: .2rem 0; }
   border-radius: 4px;
 }
 
-/* 5. 사진 라이트박스 (클릭 시 크게 보기) */
 img.photo {
   cursor: zoom-in;
 }
@@ -246,7 +241,8 @@ img.photo {
   animation: fadeIn 0.2s ease;
 }
 .lightbox-backdrop[hidden] {
-  display: none;
+  display: none !important;
+  pointer-events: none !important;
 }
 .lightbox-img {
   max-width: 92vw;
@@ -270,7 +266,6 @@ img.photo {
   cursor: pointer;
 }
 
-/* 6. 오른쪽 하단 거북이 Top 버튼 */
 #backToTop {
   position: fixed;
   bottom: 1.5rem;
@@ -302,14 +297,4 @@ img.photo {
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-/* 상단 메뉴 클릭 막힘 현상 해결 */
-header, header nav, header nav a {
-  position: relative;
-  z-index: 9999 !important;
-  pointer-events: auto !important;
-}
-
-.modal-backdrop[hidden] {
-  display: none !important;
 }
