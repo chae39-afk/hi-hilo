@@ -303,3 +303,13 @@ img.photo {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+/* 상단 메뉴 클릭 막힘 현상 해결 */
+header, header nav, header nav a {
+  position: relative;
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+}
+
+.modal-backdrop[hidden] {
+  display: none !important;
+}
