@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hi Hilo</title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<header>
+<div class="container header-inner">
+<a href="index.html">
+<img alt="Hi Hilo logo" class="logo" src="images/hilo-logo.png"/>
+</a>
+<nav>
+<a aria-current="page" href="index.html">Home</a>
+<a href="exchange-guide.html">Exchange Guide</a>
+<a href="my-experience.html">My Experience</a>
+<a href="explore-hawaii.html">Explore Hawaiʻi</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="band band-paper hero">
+<div class="container hero-grid">
+<div>
+<p class="eyebrow">For Korean exchange students at UH Hilo</p>
+<h1>A real guide to exchange life in Hilo</h1>
+<p>Practical steps and honest stories from my own semester.</p>
+<a class="button" href="exchange-guide.html">Start with the Checklist</a>
+</div>
+<!-- Replace with your own photo: src="images/your-photo.webp" and a real alt text -->
+<img alt="" class="photo hero-photo" height="440" src="images/main.jpg" width="660"/>
+</div>
+</section>
+<div class="container pad">
+<section>
+<h2>Where do you want to start?</h2>
+<div class="card-grid">
+<article class="card">
+<img alt="" class="photo" height="440" loading="lazy" src="images/first.jpg" width="660"/>
+<div class="card-body">
+<h3>Exchange Guide</h3>
+<p>What do I need to know, step by step?</p>
+<p><a href="exchange-guide.html">Learn more →</a></p>
+</div>
+</article>
+<article class="card card-accent">
+<img alt="" class="photo" height="440" loading="lazy" src="images/second.jpg" width="660"/>
+<div class="card-body">
+<p><span class="tag">My Story</span></p>
+<h3>My Experience</h3>
+<p>My semester, month by month, with a tip from each memory.</p>
+<p><a href="my-experience.html">Learn more →</a></p>
+</div>
+</article>
+<article class="card">
+<img alt="" class="photo" height="440" loading="lazy" src="images/third.jpg" width="660"/>
+<div class="card-body">
+<h3>Explore Hawaiʻi</h3>
+<p>Where to go and eat, in Hilo and beyond.</p>
+<p><a href="explore-hawaii.html">Learn more →</a></p>
+</div>
+</article>
+</div>
+</section>
+</div>
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a aria-label="Hi Hilo home" class="footer-logo-link" href="index.html">
+        <img alt="Hi Hilo logo" class="footer-logo" src="images/hilo-logo.png"/>
+      </a>
+      <div>
+        <strong>Hi Hilo</strong>
+        <p>Your journey. A guide for the next.</p>
+        <p class="small footer-note">Shared from my personal exchange experience.</p>
+      </div>
+    </div>
+    <div class="footer-contact">
+      <p class="footer-invite">Preparing for Hilo? Have questions about student life?</p>
+      <button type="button" class="ask-btn" id="openAskModal">Ask me</button>
+      <p class="small">© Chae</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="askModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h2 id="modalTitle">Ask Chae</h2>
+      <button type="button" class="modal-close" id="closeAskModal" aria-label="Close form">✕</button>
+    </div>
+    <p class="modal-desc">Preparing for your exchange experience in Hilo? I'd be happy to share my personal experience with you!</p>
+    <form id="askForm" class="ask-form">
+      <label for="senderName">Your Name</label>
+      <input type="text" id="senderName" name="name" placeholder="e.g., emkei" required />
+      <label for="senderEmail">Your Email</label>
+      <input type="email" id="senderEmail" name="email" placeholder="you@example.com" required />
+      <label for="senderMsg">Your Question</label>
+      <textarea id="senderMsg" name="message" rows="4" placeholder="Ask about housing, classes, packing..." required></textarea>
+      <button type="submit" class="button submit-btn">Send Question</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('askModal');
+  const openBtn = document.getElementById('openAskModal');
+  const closeBtn = document.getElementById('closeAskModal');
+  const askForm = document.getElementById('askForm');
+
+  openBtn.addEventListener('click', () => {
+    modal.hidden = false;
+    document.getElementById('senderName').focus();
+  });
+
+  closeBtn.addEventListener('click', () => {
+    modal.hidden = true;
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.hidden = true;
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) modal.hidden = true;
+  });
+
+  askForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('senderName').value;
+    const email = document.getElementById('senderEmail').value;
+    const msg = document.getElementById('senderMsg').value;
+    const user = 'chamba5173';
+    const domain = 'gmail.com';
+    const subject = encodeURIComponent(`[Hi Hilo Question] from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nReply to: ${email}\n\nQuestion:\n${msg}`);
+    window.location.href = `mailto:${user}@${domain}?subject=${subject}&body=${body}`;
+    modal.hidden = true;
+    askForm.reset();
+  });
+</script>
+</body>
+</html>
